@@ -21,9 +21,14 @@ const (
 	KC_V     uint16 = 0x0019
 	KC_X     uint16 = 0x001B
 	KC_Z     uint16 = 0x001D
+	KC_1     uint16 = 0x001E
+	KC_2     uint16 = 0x001F
 	KC_3     uint16 = 0x0020
 	KC_4     uint16 = 0x0021
 	KC_5     uint16 = 0x0022
+	KC_6     uint16 = 0x0023
+	KC_7     uint16 = 0x0024
+	KC_8     uint16 = 0x0025
 	KC_TAB   uint16 = 0x002B
 	KC_F11   uint16 = 0x0044
 	KC_RIGHT uint16 = 0x004F // →
