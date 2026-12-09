@@ -48,41 +48,32 @@ var parts = []Part{
 const layoutKLE = `[["0,0","0,1","0,2","0,3"],["1,0","1,1","1,2","1,3"]]`
 
 // ===== 初期キーマップとレイヤー名 =====
-// いまは takoyaki8 と同じ(2026-11-25に決定。入門用の中身は、あとで決める)。
+// 入門用の、動作確認のための割り当て(2026-12-09に決定)。
+// 8キーとも、押すと数字 1〜8 が出る。組み立てたあと、メモ帳などで、8キーすべてを確かめられる。
+// キー番号 0〜7 と、基板のシルクの SW1〜SW8 が同じ並びなので、SW の番号と出る数字が一致する。
+// レイヤー切り替えのキーは置かない(押しても文字が出ないキーを作らないため)。
+// 確認が済んだら、tinykeemap で自分用に書き換えて使う。
 
 // defaultKeymap は、初期のキーマップを作って返す。
-// レイヤー0(MacOS の操作)とレイヤー1(編集とスクリーンショット)だけ設定し、
-// レイヤー2・3は「透過」(何も設定していない = 下のレイヤーと同じ)にする。
+// レイヤー0 だけ設定し、レイヤー1〜3 は「透過」(何も設定していない = 下のレイヤーと同じ)にする。
 // キー番号は、左上から右へ 0〜3、下の行が 4〜7(基板の SW1〜SW8 と同じ並び)。
-// どちらのレイヤーも、キー0(左上)がもう一方のレイヤーへ移るキー。
 // RESET コマンドや、Flashに有効なデータがないときに使う。
 // レイヤーの名前の初期値は、下の lnameDefaults(ここを変えたら、名前も合わせる。tinykeemap のタブ名に使う)。
 func defaultKeymap() Keymap {
 	km := Keymap{
-		// レイヤー0: MacOS(上の行 = ウィンドウの切り替え、下の行 = デスクトップの切り替え)
+		// レイヤー0: 動作確認(上の行 = 1〜4、下の行 = 5〜8)
 		{
-			QK_TO | 1,                    // 0: レイヤー1(編集・スクリーンショット)へ移る
-			MOD_LGUI | MOD_LSFT | KC_TAB, // 1: ⌘+Shift+Tab(アプリを逆順で切り替え)
-			MOD_LGUI | KC_TAB,            // 2: ⌘+Tab(アプリを切り替え)
-			MOD_LCTL | KC_DOWN,           // 3: Ctrl+↓(アプリのウィンドウ一覧)
-			KC_F11,                       // 4: F11(デスクトップを表示)
-			MOD_LCTL | KC_LEFT,           // 5: Ctrl+←(前のデスクトップ)
-			MOD_LCTL | KC_RIGHT,          // 6: Ctrl+→(次のデスクトップ)
-			MOD_LCTL | KC_UP,             // 7: Ctrl+↑(Mission Control)
-		},
-		// レイヤー1: 編集とスクリーンショット(Mac)。上の行 = スクリーンショット、下の行 = 編集
-		{
-			QK_TO | 0,                  // 0: レイヤー0(MacOS)へ戻る
-			MOD_LGUI | MOD_LSFT | KC_3, // 1: ⌘+Shift+3(画面全体のスクリーンショット)
-			MOD_LGUI | MOD_LSFT | KC_4, // 2: ⌘+Shift+4(範囲を選んでスクリーンショット)
-			MOD_LGUI | MOD_LSFT | KC_5, // 3: ⌘+Shift+5(スクリーンショットのメニュー)
-			MOD_LGUI | KC_Z,            // 4: ⌘+Z(元に戻す)
-			MOD_LGUI | KC_X,            // 5: ⌘+X(切り取り)
-			MOD_LGUI | KC_C,            // 6: ⌘+C(コピー)
-			MOD_LGUI | KC_V,            // 7: ⌘+V(ペースト)
+			KC_1, // 0: SW1
+			KC_2, // 1: SW2
+			KC_3, // 2: SW3
+			KC_4, // 3: SW4
+			KC_5, // 4: SW5
+			KC_6, // 5: SW6
+			KC_7, // 6: SW7
+			KC_8, // 7: SW8
 		},
 	}
-	for l := 2; l < NumLayers; l++ {
+	for l := 1; l < NumLayers; l++ {
 		for k := range km[l] {
 			km[l][k] = KC_TRANSPARENT
 		}
@@ -90,6 +81,6 @@ func defaultKeymap() Keymap {
 	return km
 }
 
-// レイヤー名の初期値(L0 = MAC、L1 = EDIT。それ以外は空)。
+// レイヤー名の初期値(L0 = TEST。それ以外は空)。
 // 上の初期キーマップに合わせた名前。
-var lnameDefaults = [NumLayers]string{"MAC", "EDIT", "", ""}
+var lnameDefaults = [NumLayers]string{"TEST", "", "", ""}
