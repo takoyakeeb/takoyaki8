@@ -124,7 +124,7 @@ Gerber と部品表(BOM)は、GitHub の[リリース](https://github.com/takoya
 
 ### 初期キーマップ
 
-レイヤー0 は MacOS の操作、レイヤー1 は編集とスクリーンショットです。OLED には、レイヤー0 は「MAC」、レイヤー1 は「EDIT」と出ます(名前は、ファームの中で固定)。キーごとの割り当ては、tinykee の [`model_takoyaki8.go`](https://github.com/takoyakeeb/tinykee/blob/main/model_takoyaki8.go) にもあります。
+レイヤー0 は MacOS の操作、レイヤー1 は編集とスクリーンショットです。OLED には、レイヤー0 は「MAC」、レイヤー1 は「EDIT」と出ます(名前は、tinykeemap の「設定」で変えられます)。キーごとの割り当ては、tinykee の [`model_takoyaki8.go`](https://github.com/takoyakeeb/tinykee/blob/main/model_takoyaki8.go) にもあります。
 
 **レイヤー0(MAC)**
 
@@ -151,7 +151,7 @@ Gerber と部品表(BOM)は、GitHub の[リリース](https://github.com/takoya
 - 公開ページ: <https://takoyakeeb.github.io/tinykeemap/>
 - 使い方・ソースコード: <https://github.com/takoyakeeb/tinykeemap>
 
-できること: キーマップの表示・変更、Flash への保存(SAVE)、読み直し(LOAD)、初期キーマップへの復帰(RESET)。LED と OLED の設定は、まだできません。
+できること: キーマップの表示・変更、Flash への保存(SAVE)、読み直し(LOAD)、初期キーマップへの復帰(RESET)。レイヤー名、LED、OLED の設定もできます(ファーム 0.5.0 以降)。
 
 対応ブラウザ(WebSerial が必要):
 
