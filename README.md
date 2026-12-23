@@ -1,6 +1,6 @@
 # takoyaki8
 
-8キー(2行 × 4列)のマクロパッドです。マイコンは RP2040-Zero、ファームウェアは TinyGo(Go 言語)で書いています。
+8キー(2行 × 4列)のマクロパッドです。マイコンは RP2040-Zero、ファームウェアは [tinykee](https://github.com/takoyakeeb/tinykee)(TinyGo で書いた、自作キーボード用のファーム)です。
 キーの割り当ては、Web ツール tinykeemap で書き換えられます。
 
 <img src="docs/images/case-assembled.jpg" width="600" alt="完成品(アクリルのケースに組んだ状態)">
@@ -116,35 +116,15 @@ Gerber と部品表(BOM)は、GitHub の[リリース](https://github.com/takoya
 4. `.uf2` を、そのドライブに**コピー**する。コピーが終わると、自動で再起動する。
 5. tinykeemap で接続して、キーボードが認識されることを確認する。
 
-### ソースから書き込む
+### ソースからビルドする
 
-TinyGo が必要です。
+ファームウェアのソースは、別のリポジトリ [tinykee](https://github.com/takoyakeeb/tinykee) にあります。ビルドの方法は、tinykee の README を見てください。ビルドのときに付ける `-tags` は、`takoyaki8` です。
 
-1. このリポジトリを取得して、フォルダに移動する。
-
-   ```bash
-   git clone https://github.com/takoyakeeb/takoyaki8.git
-   cd takoyaki8
-   ```
-
-2. RP2040-Zero の **BOOT ボタンを押しながら**、USB ケーブルで PC につなぐ。
-3. ビルドと書き込みを行う。
-
-   ```bash
-   tinygo flash --target waveshare-rp2040-zero --size short .
-   ```
-
-.uf2 ファイルだけを作るときは、次のコマンドです。
-
-```bash
-tinygo build -target=waveshare-rp2040-zero -o takoyaki8.uf2 .
-```
-
-`main.go` の `debug` を `true` にすると、キーのイベントがシリアルに出ます。tinykeemap を使うときは、応答にデバッグの行が混ざるので、`false` のままにしてください。
+以前のファームのソースは、このリポジトリの git のタグ(`fw-0.4.1`〜`fw-0.6.1`)に残っています。
 
 ### 初期キーマップ
 
-レイヤー0 は MacOS の操作、レイヤー1 は編集とスクリーンショットです。OLED には、レイヤー0 は「MAC」、レイヤー1 は「EDIT」と出ます(名前は、ファームの中で固定)。キーごとの割り当ては、`model_takoyaki8.go` にもあります。
+レイヤー0 は MacOS の操作、レイヤー1 は編集とスクリーンショットです。OLED には、レイヤー0 は「MAC」、レイヤー1 は「EDIT」と出ます(名前は、ファームの中で固定)。キーごとの割り当ては、tinykee の [`model_takoyaki8.go`](https://github.com/takoyakeeb/tinykee/blob/main/model_takoyaki8.go) にもあります。
 
 **レイヤー0(MAC)**
 
@@ -183,42 +163,20 @@ SAVE は、毎回、同じ1セクタ(Flash の最後の部分)に書き込みま
 
 ## 配線とピン配置
 
-ピン配置と配線表は、[docs/wiring.md](docs/wiring.md) にあります(ピンの定義は `model_takoyaki8.go`)。
+ピン配置と配線表は、[docs/wiring.md](docs/wiring.md) にあります(ピンの定義は、tinykee の [`model_takoyaki8.go`](https://github.com/takoyakeeb/tinykee/blob/main/model_takoyaki8.go))。
 
 ## ファイル構成
 
-Go のファイルは、すべて `package main` で、リポジトリの直下にあります。
-
 | ファイル | 役割 |
 |---|---|
-| `main.go` | 入口。起動時の準備と、メインループ(キーの読み取りと USB 送信、シリアルの処理、LED・OLED の更新) |
-| `config.go` | 機種によらない設定(ファームのバージョン、行数・列数、LED・OLED の更新の間隔)。INFO の応答の元 |
-| `model_takoyaki8.go` | 機種 takoyaki8 の値(機種名、ピン割り当て、レイヤー数、使う部品(LED・OLED)とそのピン、キーの並び(LAYOUT で tinykeemap に送る)、初期キーマップ、レイヤー名の初期値)。ビルドのタグを付けないときに使われる |
-| `model_takoyaki0.go` | 機種 takoyaki0 の値(LED は RP2040-Zero の1個だけ、OLED なし)。`-tags takoyaki0` を付けてビルドしたときだけ使われる |
-| `part.go` | 部品(LED・OLED)の共通の形。機種のファイルが、使う部品を並べる |
-| `scanner.go` | 入力元の共通の形(キーイベントと、スキャナのインターフェース) |
-| `matrix.go` | COL2ROW のマトリクススキャナ(チャタリングの除去を含む) |
-| `keymap.go` | キーマップ(レイヤー × キー番号 = keycode) |
-| `keycode.go` | keycode の定義(値は、tinykeemap の `docs/protocol.md` と同じ) |
-| `layer.go` | レイヤー切り替えキー(MO / TG / TO)の処理 |
-| `mods.go` | 修飾キーを押す・離す処理(複数のキーが同じ修飾キーを押していても、正しく離す) |
-| `hid.go` | keycode を、TinyGo の USB キーボードの Keycode に変換 |
-| `protocol.go` | tinykeemap との通信(INFO / GET / SET / DUMP / CFG / SAVE / LOAD / RESET / LAYOUT)のコマンド処理 |
-| `serial.go` | USB シリアルから1行ずつコマンドを受け取り、応答を返す |
-| `flash.go` | キーマップの Flash への保存と読み込み(使える領域の最後の1セクタ。CRC32 で確認) |
-| `cfg.go` | 設定(CFG。レイヤー名、LED・OLED の明るさなど)の入れ物と、Flash への保存(最後から2番目の1セクタ) |
-| `state.go` | SAVE / LOAD の中身と、電源を入れ直しても同じ状態か(INFO の saved)の判定 |
-| `led.go` | LED(WS2812B)の部品。レイヤーの色で光る効果(layer / press / breathe / off)。明るさ・効果・色は tinykeemap から設定できる |
-| `oled.go` | OLED(SSD1306、128 × 32、I2C)の部品。レイヤーの番号と短い名前。名前・明るさ・向きは tinykeemap から設定できる |
-| `go.mod`、`go.sum` | Go モジュールの定義と、依存ライブラリ(`tinygo.org/x/drivers`)の記録 |
 | `docs/wiring.md` | 配線表とピン配置 |
 | `docs/images/` | README の写真と、分解図 |
 | `hardware/` | 基板(KiCad)とケース(アクリル)の設計データ(`hardware/README.md`) |
-| `LICENSE` | ソフトウェアと文書のライセンス(MIT) |
+| `LICENSE` | 文書のライセンス(MIT) |
 | `LICENSE-HARDWARE` | 設計データのライセンス(CERN-OHL-P-2.0) |
 
 ## ライセンス
 
-- ソフトウェア(ファームウェアの Go のファイル、`docs/` などの文書): MIT。全文は `LICENSE`。
+- 文書(この README と `docs/`): MIT。全文は `LICENSE`。
 - 基板・ケースの設計データ(`hardware/` と、ケースの図面): CERN-OHL-P-2.0(CERN Open Hardware Licence Version 2 - Permissive)。全文は `LICENSE-HARDWARE`。他人のファイル(Choc v2 のフットプリント)の出典は、`hardware/README.md`。
-- tinykeemap は、別のリポジトリで、MIT。
+- ファームウェア tinykee と、設定ツール tinykeemap は、それぞれ別のリポジトリで、MIT。

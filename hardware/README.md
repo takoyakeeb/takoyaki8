@@ -8,7 +8,7 @@ SPDX-License-Identifier: CERN-OHL-P-2.0
 ## ライセンス
 
 - この `hardware/` の中のファイル(ケースの図面を作るスクリプトを含む)は、下の「他人のファイル」を除いて、CERN-OHL-P-2.0(CERN Open Hardware Licence Version 2 - Permissive)です。全文は、リポジトリのルートの `LICENSE-HARDWARE` を見てください。
-- ルートの `LICENSE`(MIT)は、ファームウェアと文書のライセンスです。
+- ルートの `LICENSE`(MIT)は、文書(ルートの README と `docs/`)のライセンスです。
 
 ## 中身
 
